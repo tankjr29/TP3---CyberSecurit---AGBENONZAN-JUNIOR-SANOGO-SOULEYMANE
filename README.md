@@ -1,36 +1,38 @@
-```markdown
+
+
+````markdown
 # 🔐 Projet Fil Rouge — Cybersécurité, Virtualisation & Cloud
 
-## 📌 Présentation générale
+## 📌 Présentation Générale
 
 Ce projet s’inscrit dans le cadre du **Projet Fil Rouge – Licence 3 Cybersécurité**.  
-Il a pour objectif de **concevoir, déployer, sécuriser et auditer** une plateforme Web critique hébergée dans un **environnement virtualisé**, puis exposée via un **cloud simulé**.
+Son objectif est de **concevoir, déployer, sécuriser et auditer** une plateforme Web critique hébergée dans un **environnement virtualisé**, puis exposée via un **cloud simulé**.
 
-L’ensemble du projet repose sur une approche méthodique inspirée des bonnes pratiques de la cybersécurité et s’appuie sur le **NIST Cybersecurity Framework**.
-
----
-
-## ⚙️ Approche adoptée
-
-- **Virtualisation** d’une infrastructure Linux  
-- **Segmentation réseau** (LAN / DMZ / Internet)  
-- **Cloud simulé** à l’aide de Docker  
-- Mise en œuvre des fonctions du **NIST Cybersecurity Framework**
+Le projet adopte une démarche méthodique inspirée des bonnes pratiques en cybersécurité et s’appuie sur le **NIST Cybersecurity Framework (CSF)**.
 
 ---
 
-## 🎯 Objectifs du projet
+## ⚙️ Approche Adoptée
+
+- Virtualisation d’une infrastructure Linux  
+- Segmentation réseau (LAN / DMZ / Internet)  
+- Simulation d’un environnement cloud à l’aide de Docker  
+- Application des fonctions du **NIST Cybersecurity Framework**  
+
+---
+
+## 🎯 Objectifs du Projet
 
 - Comprendre le rôle de la virtualisation en cybersécurité  
 - Concevoir une architecture réseau segmentée et sécurisée  
 - Réduire la surface d’attaque réseau et système  
-- Identifier des vulnérabilités Web courantes  
+- Identifier les vulnérabilités Web courantes  
 - Analyser les journaux de sécurité et construire une timeline forensic  
-- Proposer une réponse à incident et des axes d’amélioration  
+- Proposer un plan de réponse à incident et des axes d’amélioration  
 
 ---
 
-## 🧱 Architecture globale
+## 🧱 Architecture Globale
 
 L’architecture mise en place repose sur une segmentation claire des zones réseau :
 
@@ -39,28 +41,28 @@ L’architecture mise en place repose sur une segmentation claire des zones rés
 - **Internet** : accès externe simulé  
 - **Pare-feu** : contrôle et filtrage des flux entre les zones  
 
-📌 La virtualisation constitue le socle de l’infrastructure  
-📌 Le cloud est simulé via **Docker à l’intérieur de la machine virtuelle**
+📌 La virtualisation constitue le socle de l’infrastructure.  
+📌 Le cloud est simulé via **Docker exécuté à l’intérieur de la machine virtuelle**.
 
 ---
 
-## 🖥️ Environnement technique
+## 🖥️ Environnement Technique
 
-### Virtualisation
+### 🔹 Virtualisation
 - Hyperviseur : VirtualBox / VMware / KVM  
 - Système invité : Ubuntu Server 22.04 LTS  
 
-### Cloud simulé
+### 🔹 Cloud Simulé
 - Docker & Docker Compose  
 - Réseaux Docker segmentés :
   - `internal_lan`  
-  - `web_dmz`  
-  - `public_net`
   - `lan_app`  
-  - `edge_transport_server_role`
+  - `web_dmz`  
   - `proxy_dmz`  
+  - `public_net`  
+  - `edge_transport_server_role`  
 
-### Services déployés
+### 🔹 Services Déployés
 - Serveur Web (DMZ)  
 - Proxy (DMZ)  
 - Services internes (LAN)  
@@ -70,17 +72,17 @@ L’architecture mise en place repose sur une segmentation claire des zones rés
 
 ## 🧭 Méthodologie — NIST Cybersecurity Framework
 
-| Fonction NIST | Actions réalisées |
+| Fonction NIST | Actions Réalisées |
 |--------------|------------------|
-| Identify     | Virtualisation, architecture, actifs, flux |
-| Protect      | Pare-feu, durcissement Linux, sécurité Web |
-| Detect       | Analyse des logs et corrélation d’événements |
-| Respond      | Plan de réponse à incident |
-| Recover      | Recommandations et amélioration continue |
+| **Identify** | Identification des actifs, architecture, flux réseau, virtualisation |
+| **Protect**  | Pare-feu, durcissement Linux, sécurisation Web |
+| **Detect**   | Analyse des logs et corrélation d’événements |
+| **Respond**  | Élaboration d’un plan de réponse à incident |
+| **Recover**  | Recommandations et amélioration continue |
 
 ---
 
-## 📂 Structure du dépôt
+## 📂 Structure du Dépôt
 
 ```bash
 .
@@ -92,11 +94,11 @@ L’architecture mise en place repose sur une segmentation claire des zones rés
 ├── forensic/
 ├── nist-mapping/
 └── report/
-```
+````
 
 ---
 
-## 🔎 Outils utilisés
+## 🔎 Outils Utilisés
 
 * Docker / Docker Compose
 * iptables / nftables
@@ -108,7 +110,7 @@ L’architecture mise en place repose sur une segmentation claire des zones rés
 
 ---
 
-## 👥 Organisation du travail (Binôme)
+## 👥 Organisation du Travail (Binôme)
 
 ### 👤 AGBENONZAN KOSSIVI JACQUES JUNIOR — *Blue Team*
 
@@ -124,7 +126,7 @@ L’architecture mise en place repose sur une segmentation claire des zones rés
 
 ---
 
-## 📄 Livrables finaux
+## 📄 Livrables Finaux
 
 * Dépôt GitHub complet
 * Rapport final (PDF / DOCX)
@@ -137,6 +139,7 @@ L’architecture mise en place repose sur une segmentation claire des zones rés
 * **AGBENONZAN KOSSIVI JACQUES JUNIOR**
 * **SANOGO SOULEYMANE**
 
-🎓 Licence 3 Cybersécurité  
+🎓 Licence 3 Cybersécurité
 📅 Année académique : 2025–2026
+
 ```
