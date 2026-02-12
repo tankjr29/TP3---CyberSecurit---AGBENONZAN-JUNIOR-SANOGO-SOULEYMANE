@@ -1,5 +1,3 @@
-
-
 ````markdown
 # 🔐 Projet Fil Rouge — Cybersécurité, Virtualisation & Cloud
 
@@ -142,4 +140,3 @@ L’architecture mise en place repose sur une segmentation claire des zones rés
 🎓 Licence 3 Cybersécurité
 📅 Année académique : 2025–2026
 
-```
