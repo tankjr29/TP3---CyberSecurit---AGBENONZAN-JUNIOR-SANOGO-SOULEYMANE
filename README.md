@@ -1,67 +1,67 @@
-````markdown
+```markdown
 # 🔐 Projet Fil Rouge — Cybersécurité, Virtualisation & Cloud
 
-## 📌 Présentation Générale
+## 📌 Présentation générale
 
 Ce projet s’inscrit dans le cadre du **Projet Fil Rouge – Licence 3 Cybersécurité**.  
-Son objectif est de **concevoir, déployer, sécuriser et auditer** une plateforme Web critique hébergée dans un **environnement virtualisé**, puis exposée via un **cloud simulé**.
+Il a pour objectif de **concevoir, déployer, sécuriser et auditer** une plateforme web critique hébergée dans un **environnement virtualisé**, puis exposée via un **cloud simulé**.
 
-Le projet adopte une démarche méthodique inspirée des bonnes pratiques en cybersécurité et s’appuie sur le **NIST Cybersecurity Framework (CSF)**.
-
----
-
-## ⚙️ Approche Adoptée
-
-- Virtualisation d’une infrastructure Linux  
-- Segmentation réseau (LAN / DMZ / Internet)  
-- Simulation d’un environnement cloud à l’aide de Docker  
-- Application des fonctions du **NIST Cybersecurity Framework**  
+L’ensemble du projet repose sur une approche méthodique inspirée des bonnes pratiques de la cybersécurité et s’appuie sur le **NIST Cybersecurity Framework (CSF)**.
 
 ---
 
-## 🎯 Objectifs du Projet
+## ⚙️ Approche adoptée
+
+- **Virtualisation** d’une infrastructure Linux  
+- **Segmentation réseau** (LAN / DMZ / Internet)  
+- **Cloud simulé** à l’aide de Docker  
+- Mise en œuvre des fonctions du **NIST Cybersecurity Framework**
+
+---
+
+## 🎯 Objectifs du projet
 
 - Comprendre le rôle de la virtualisation en cybersécurité  
 - Concevoir une architecture réseau segmentée et sécurisée  
 - Réduire la surface d’attaque réseau et système  
-- Identifier les vulnérabilités Web courantes  
-- Analyser les journaux de sécurité et construire une timeline forensic  
-- Proposer un plan de réponse à incident et des axes d’amélioration  
+- Identifier des vulnérabilités web courantes  
+- Analyser les journaux de sécurité et construire une timeline forensique  
+- Proposer une réponse à incident et des axes d’amélioration  
 
 ---
 
-## 🧱 Architecture Globale
+## 🧱 Architecture globale
 
 L’architecture mise en place repose sur une segmentation claire des zones réseau :
 
 - **LAN interne** : services non exposés  
-- **DMZ** : services accessibles depuis Internet (serveur Web, proxy)  
+- **DMZ** : services accessibles depuis Internet (serveur web, proxy)  
 - **Internet** : accès externe simulé  
 - **Pare-feu** : contrôle et filtrage des flux entre les zones  
 
 📌 La virtualisation constitue le socle de l’infrastructure.  
-📌 Le cloud est simulé via **Docker exécuté à l’intérieur de la machine virtuelle**.
+📌 Le cloud est simulé via **Docker à l’intérieur de la machine virtuelle**.
 
 ---
 
-## 🖥️ Environnement Technique
+## 🖥️ Environnement technique
 
-### 🔹 Virtualisation
+### Virtualisation
 - Hyperviseur : VirtualBox / VMware / KVM  
 - Système invité : Ubuntu Server 22.04 LTS  
 
-### 🔹 Cloud Simulé
+### Cloud simulé
 - Docker & Docker Compose  
 - Réseaux Docker segmentés :
   - `internal_lan`  
-  - `lan_app`  
   - `web_dmz`  
+  - `public_net`
+  - `app_lan`  
+  - `edge_transport`  
   - `proxy_dmz`  
-  - `public_net`  
-  - `edge_transport_server_role`  
 
-### 🔹 Services Déployés
-- Serveur Web (DMZ)  
+### Services déployés
+- Serveur web (DMZ)  
 - Proxy (DMZ)  
 - Services internes (LAN)  
 - Accès SSH sécurisé  
@@ -70,73 +70,71 @@ L’architecture mise en place repose sur une segmentation claire des zones rés
 
 ## 🧭 Méthodologie — NIST Cybersecurity Framework
 
-| Fonction NIST | Actions Réalisées |
+| Fonction NIST | Actions réalisées |
 |--------------|------------------|
-| **Identify** | Identification des actifs, architecture, flux réseau, virtualisation |
-| **Protect**  | Pare-feu, durcissement Linux, sécurisation Web |
-| **Detect**   | Analyse des logs et corrélation d’événements |
-| **Respond**  | Élaboration d’un plan de réponse à incident |
+| **Identify** | Cartographie des actifs, architecture réseau, flux |
+| **Protect**  | Pare-feu, durcissement Linux, sécurité web |
+| **Detect**   | Analyse des logs et corrélation d'événements |
+| **Respond**  | Plan de réponse à incident |
 | **Recover**  | Recommandations et amélioration continue |
 
 ---
 
-## 📂 Structure du Dépôt
+## 📂 Structure du dépôt
 
 ```bash
 .
-├── virtualisation/
-├── architecture-cloud/
-├── network-security/
-├── system-security/
-├── web-security/
-├── forensic/
-├── nist-mapping/
-└── report/
-````
+├── virtualisation/          # Scripts de déploiement VM
+├── architecture-cloud/      # Configuration Docker et réseaux
+├── network-security/        # Règles iptables/nftables
+├── system-security/         # Durcissement système
+├── web-security/           # Analyse et sécurisation web
+├── forensic/               # Analyse des logs et timeline
+├── nist-mapping/           # Correspondance NIST CSF
+└── report/                 # Livrables et documentation
+```
 
 ---
 
-## 🔎 Outils Utilisés
+## 🔎 Outils utilisés
 
-* Docker / Docker Compose
-* iptables / nftables
-* Nmap
-* Nikto
-* curl
-* SSH
-* Journaux Linux
+- Docker / Docker Compose  
+- iptables / nftables  
+- Nmap  
+- Nikto  
+- cURL  
+- OpenSSH  
+- Journalctl / Logwatch  
 
 ---
 
-## 👥 Organisation du Travail (Binôme)
+## 👥 Organisation du travail (binôme)
 
 ### 👤 AGBENONZAN KOSSIVI JACQUES JUNIOR — *Blue Team*
-
-* Architecture & virtualisation
-* Sécurité réseau et système
-* Analyse des logs & forensic
+- Architecture et virtualisation  
+- Sécurité réseau et système  
+- Analyse des logs et forensic  
 
 ### 👤 SANOGO SOULEYMANE — *Red Team*
-
-* Analyse d’exposition réseau
-* Tests d’attaque contrôlés
-* Audit de sécurité Web
+- Analyse d’exposition réseau  
+- Tests d’intrusion contrôlés  
+- Audit de sécurité web  
 
 ---
 
-## 📄 Livrables Finaux
+## 📄 Livrables finaux
 
-* Dépôt GitHub complet
-* Rapport final (PDF / DOCX)
-* Soutenance orale
+- Dépôt GitHub complet  
+- Rapport final (PDF/DOCX)  
+- Soutenance orale  
 
 ---
 
 ## 🏁 Auteurs
 
-* **AGBENONZAN KOSSIVI JACQUES JUNIOR**
-* **SANOGO SOULEYMANE**
+**AGBENONZAN KOSSIVI JACQUES JUNIOR**  
+**SANOGO SOULEYMANE**  
 
-🎓 Licence 3 Cybersécurité
+🎓 Licence 3 Cybersécurité  
 📅 Année académique : 2025–2026
-
+```
